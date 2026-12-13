@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-ERP Admin Portal Wireframe Canvas</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script defer src="https://unpkg.com/lucide@latest/dist/icons.js"></script>
+
+  <style>
+    /* Tailwind color palette matching shadcn/ui design spec */
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 222.2 84% 4.9%;
+      --muted: 210 40% 96.1%;
+      --muted-foreground: 215.4 16.3% 46.9%;
+      --border: 214.3 31.8% 91.4%;
+      --input: 214.3 31.8% 91.4%;
+      --ring: 222.2 84% 4.9%;
+
+      --primary: 221.2 83.2% 53.3%;
+      --primary-foreground: 210 40% 98%;
+
+      --secondary: 210 40% 96.1%;
+      --secondary-foreground: 222.2 47.4% 11.2%;
+
+      --destructive: 0 84.2% 60.2%;
+      --success: 142.1 76.2% 36.3%;
+      --warning: 47.9 95.8% 53.1%;
+      --accent: 210 40% 96.1%;
+      --accent-foreground: 222.2 47.4% 11.2%;
+    }
+
+    /* State badge colors */
+    .state-badge-populated { @apply bg-primary text-primary-foreground; }
+    .state-badge-empty { @apply bg-white text-muted-foreground; }
+    .state-badge-loading { @apply bg-muted text-muted-foreground; }
+  </style>
+</head>
+<body class="min-h-screen bg-background text-foreground antialiased">
+
+  <!-- Top Toolbar -->
+  <div class="border-b border-border bg-background/80 backdrop-blur-sm shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between flex-wrap gap-4">
+      <div class="flex items-center gap-3">
+        <i data-lucide="LayoutDashboard" class="w-5 h-5 text-primary"></i>
+        <span class="text-xl font-semibold">Mini-ERP Admin Portal</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- State Switcher -->
+        <div class="relative group inline-block">
+          <button data-state="popped"
+                  class="relative rounded-md bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
+                  aria-label="Switch to Populated state">
+            <span class="state-badge state-badge-populated">Populated</span>
+          </button>
+          <button data-state="empty"
+                  class="absolute left-0 top-full mt-1 rounded-md bg-white px-3 py-1.5 text-sm text-muted-foreground shadow-md hidden"
+                  aria-label="Switch to Empty state">
+            <span class="state-badge state-badge-empty">Empty</span>
+          </button>
+          <button data-state="loading"
+                  class="absolute left-0 top-full mt-1 rounded-md bg-white px-3 py-1.5 text-sm text-muted-foreground shadow-md hidden"
+                  aria-label="Switch to Loading state">
+            <span class="state-badge state-badge-loading">Loading</span>
+          </button>
+        </div>
+
+        <!-- Responsive Preview Toggle -->
+        <div class="relative group inline-block ml-4">
+          <button class="relative rounded-md bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
+                  aria-label="Switch to Desktop preview">
+            Desktop
+          </button>
+          <div class="absolute left-0 top-full mt-1 rounded-md bg-white px-3 py-1.5 text-sm text-muted-foreground shadow-md hidden" id="mobile-view">
+            Mobile
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar-fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-border shadow-sm transform transition-transform duration-300 ease-in-out" id="sidebar" style="transform: translateX(0);">
+      <div class="p-4 pt-6">
+        <h2 class="text-lg font-medium text-foreground mb-6">Modules</h2>
+        <nav>
+          <ul class="space-y-1">
+            <li>
+              <button data-section="dashboard"
+                      class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      aria-label="Dashboard">
+                <i data-lucide="LayoutDashboard" class="w-4 h-4"></i>
+                Dashboard
+              </button>
+            </li>
+            <li>
+              <button data-section="users"
+                      class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      aria-label="User Management">
+                <i data-lucide="Users" class="w-4 h-4"></i>
+                User Management
+              </button>
+            </li>
+            <li>
+              <button data-section="settings"
+                      class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      aria-label="Settings">
+                <i data-lucide="Settings" class="w-4 h-4"></i>
+                Settings
+              </button>
+            </li>
+            <li>
+              <button data-section="billing"
+                      class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      aria-label="Billing">
+                <i data-lucide="ShoppingCart" class="w-4 h-4"></i>
+                Billing
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Wireframe Viewport -->
+    <div class="ml-64 min-h-screen bg-muted overflow-y-auto">
+      <div class="p-6">
+        <!-- Section Content Area -->
+        <div id="dashboard" class="space-y-6">
+          <!-- Dashboard Wireframe -->
+          <div class="grid max-w-6xl mx-auto gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- KPI Cards -->
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Total Tenants</h3>
+              <div class="h-12 rounded-md bg-background flex items-center justify-center">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="ml-2 text-2xl font-bold">42</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Active Tenants</h3>
+              <div class="h-12 rounded-md bg-background flex items-center justify-center">
+                <svg class="w-6 h-6 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4l10 6 10-6-10-6V2z"></path>
+                  <line x1="12" y1="22" x2="12" y2="14"></line>
+                </svg>
+                <span class="ml-2 text-2xl font-bold">38</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">New This Month</h3>
+              <div class="h-12 rounded-md bg-background flex items-center justify-center">
+                <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span class="ml-2 text-2xl font-bold">5</span>
+              </div>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="col-span-2 sm:col-span-1">
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Total Sales</h3>
+              <div class="h-16 rounded-md bg-background flex items-end justify-end p-4">
+                <span class="text-2xl font-semibold currency">$125,430</span>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="col-span-2 sm:col-span-1">
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Quick Actions</h3>
+              <div class="space-y-2">
+                <button class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-primary hover:text-primary-foreground transition-colors">
+                  <i data-lucide="Plus" class="w-3 h-3"></i>
+                  New Tenant
+                </button>
+                <button class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <i data-lucide="Refresh" class="w-3 h-3"></i>
+                  Refresh
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="users" class="hidden space-y-6">
+          <!-- User Management Wireframe -->
+          <div>
+            <h3 class="text-lg font-medium text-foreground mb-4">User List</h3>
+            <div class="rounded-md overflow-hidden bg-background">
+              <div class="px-4 py-3 border-b border-border flex items-center justify-between">
+                <span class="text-sm font-medium text-foreground">Users</span>
+                <button class="rounded-md px-3 py-1.5 text-sm text-primary hover:text-primary-foreground transition-colors">Invite User</button>
+              </div>
+              <div class="px-4 py-4">
+                <table class="w-full">
+                  <thead>
+                    <tr class="border-b border-border">
+                      <th class="w-24 px-4 py-2 text-left text-sm font-medium text-muted-foreground">Name</th>
+                      <th class="w-16 px-4 py-2 text-left text-sm font-medium text-muted-foreground">Role</th>
+                      <th class="w-24 px-4 py-2 text-left text-sm font-medium text-muted-foreground">Status</th>
+                      <th class="w-28 px-4 py-2 text-left text-sm font-medium text-muted-foreground">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="hover:bg-muted">
+                      <td class="px-4 py-3 text-sm font-medium text-foreground">john@erp.com</td>
+                      <td class="px-4 py-3 text-sm text-muted-foreground">Owner</td>
+                      <td class="px-4 py-3">
+                        <span class="rounded-full px-2 py-0.5 text-xs font-medium bg-success/10 text-success">Active</span>
+                      </td>
+                      <td class="px-4 py-3 text-sm text-muted-foreground">View</td>
+                    </tr>
+                    <tr class="hover:bg-muted">
+                      <td class="px-4 py-3 text-sm font-medium text-foreground">jane@erp.com</td>
+                      <td class="px-4 py-3 text-sm text-muted-foreground">Editor</td>
+                      <td class="px-4 py-3">
+                        <span class="rounded-full px-2 py-0.5 text-xs font-medium bg-mutedForeground/10 text-mutedForeground">Active</span>
+                      </td>
+                      <td class="px-4 py-3 text-sm text-muted-foreground">View</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="settings" class="hidden space-y-6">
+          <!-- Settings Wireframe -->
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-lg font-medium text-foreground">General Settings</h3>
+              <form class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-muted-foreground mb-2">Tenant Name</label>
+                  <input type="text" class="rounded-md border border-input bg-background px-3 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 w-full" placeholder="ERP Admin" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-muted-foreground mb-2">Timezone</label>
+                  <select class="rounded-md border border-input bg-background px-3 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 w-full appearance-none">
+                    <option>UTC</option>
+                    <option>EST</option>
+                    <option>PST</option>
+                  </select>
+                </form>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-medium text-foreground">Branding</h3>
+                <div class="rounded-md bg-background p-4">
+                  <p class="text-sm text-muted-foreground mb-4">Logo preview area</p>
+                  <input type="file" class="block w-full text-sm text-muted-foreground file:border-0 file:bg-transparent file rounded-md px-3 py-2.5 drag-hover:file:border-2 drag-hover:file:border-primary drag-hover:file:focus-visible:outline-none drag-hover:file:focus-visible:ring-2 drag-hover:file:focus-visible:ring-primary" />
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-medium text-foreground">Feature Flags</h3>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-foreground bg-muted hover:bg-border transition-colors">
+                    <input type="checkbox" class="roundedBorder" checked />
+                    <span>Inventory Feature</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-foreground bg-muted hover:bg-border transition-colors">
+                    <input type="checkbox" class="roundedBorder" />
+                    <span>Sales Feature</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-foreground bg-muted hover:bg-border transition-colors">
+                    <input type="checkbox" class="roundedBorder" checked />
+                    <span>Reporting Feature</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-foreground bg-muted hover:bg-border transition-colors">
+                    <input type="checkbox" class="roundedBorder" />
+                    <span>Analytics Feature</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="billing" class="hidden space-y-6">
+          <!-- Billing Wireframe -->
+          <div class="grid max-w-6xl mx-auto gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Plan Overview</h3>
+              <div class="rounded-md bg-background p-4">
+                <div class="text-2xl font-semibold">Pro</div>
+                <p class="text-sm text-muted-foreground mt-1">Monthly subscription</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Usage Meters</h3>
+              <div class="grid grid-cols-3 text-sm">
+                <div>
+                  <span class="block text-muted-foreground">Users</span>
+                  <div class="h-2 rounded-full bg-mutedForeground/30 overflow-hidden mt-1"><div class="h-full bg-primary rounded-full" style="width: 75%"></div></div>
+                  <span class="text-xs font-medium">75%</span>
+                </div>
+                <div>
+                  <span class="block text-muted-foreground">Storage</span>
+                  <div class="h-2 rounded-full bg-mutedForeground/30 overflow-hidden mt-1"><div class="h-full bg-primary rounded-full" style="width: 40%"></div></div>
+                  <span class="text-xs font-medium">40%</span>
+                </div>
+                <div>
+                  <span class="block text-muted-foreground">API Calls</span>
+                  <div class="h-2 rounded-full bg-mutedForeground/30 overflow-hidden mt-1"><div class="h-full bg-primary rounded-full" style="width: 100%"></div></div>
+                  <span class="text-xs font-medium">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Recent Invoices</h3>
+              <div class="rounded-md bg-background p-4">
+                <div class="flex items-center justify-between">
+                  <span>Invoice #1001</span>
+                  <span class="text-primary">$450.00</span>
+                </div>
+                <p class="text-xs text-muted-foreground">Paid • Jan 15, 2026</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Payment Methods</h3>
+              <div class="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm bg-muted hover:bg-border transition-colors">
+                <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 7l10 5 10-5"></path>
+                </svg>
+                <span>Card • **** **** **** 1234</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Upgrade Flow</h3>
+              <button class="w-full rounded-md px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 transition-colors">
+                Upgrade to Enterprise
+              </button>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Billing Address</h3>
+              <p class="text-sm text-muted-foreground">123 Business Ave, Suite 100</p>
+              <p class="text-sm text-muted-foreground">City, State 12345</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // ============ Module State Management ============
+
+    // Track current module and state
+    let currentModule = 'dashboard';
+    let currentState = 'populated';
+
+    // DOM Elements
+    const sections = {
+      dashboard: document.getElementById('dashboard'),
+      users: document.getElementById('users'),
+      settings: document.getElementById('settings'),
+      billing: document.getElementById('billing')
+    };
+
+    const sectionBtns = document.querySelectorAll('[data-section]');
+    const stateBadges = document.querySelectorAll('[data-state]');
+
+    // ============ State Switcher ============
+    stateBadges.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update state badge visuals - remove all state classes first
+        stateBadges.forEach(b => {
+          b.classList.remove('state-badge-populated', 'state-badge-empty', 'state-badge-loading');
+        });
+
+        // Remove hidden from all state content elements first
+        document.querySelectorAll('[data-state-content]').forEach(el => el.classList.add('hidden'));
+
+        const state = btn.dataset.state;
+        currentState = state;
+
+        // Highlight selected badge
+        btn.classList.add('state-badge-' + state);
+        btn.classList.remove('state-badge-populated', 'state-badge-empty', 'state-badge-loading');
+
+        // Show appropriate content based on state
+        if (state === 'empty') {
+          // Hide actual data, show empty state placeholders
+          document.querySelectorAll('[data-state="populated"]').forEach(el => {
+            el.classList.add('opacity-50');
+          });
+          document.querySelectorAll('[data-state="empty"]').forEach(el => {
+            el.classList.remove('hidden');
+          });
+          document.querySelectorAll('[data-state="loading"]').forEach(el => {
+            el.classList.add('hidden');
+          });
+        } else if (state === 'loading') {
+          // Show loading skeletons, hide actual data
+          document.querySelectorAll('[data-state="populated"]').forEach(el => {
+            el.classList.add('opacity-50');
+            el.classList.add('animate-pulse');
+          });
+          document.querySelectorAll('[data-state="empty"]').forEach(el => {
+            el.classList.add('hidden');
+          });
+          document.querySelectorAll('[data-state="loading"]').forEach(el => {
+            el.classList.remove('hidden');
+            el.classList.remove('opacity-50');
+            el.classList.remove('animate-pulse');
+          });
+        } else { // populated
+          // Show normal content, hide placeholders
+          document.querySelectorAll('[data-state="populated"]').forEach(el => {
+            el.classList.remove('opacity-50');
+            el.classList.remove('animate-pulse');
+          });
+          document.querySelectorAll('[data-state="empty"]').forEach(el => {
+            el.classList.add('hidden');
+          });
+          document.querySelectorAll('[data-state="loading"]').forEach(el => {
+            el.classList.add('hidden');
+          });
+        }
+      });
+    });
+
+    // Initialize with populated state
+    stateBadges[0].click();
+
+    // ============ Section Navigation ============
+    sectionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Hide all sections
+        Object.values(sections).forEach(section => {
+          section.classList.add('hidden');
+        });
+
+        // Show selected section
+        const sectionId = btn.dataset.section;
+        if (sections[sectionId]) {
+          sections[sectionId].classList.remove('hidden');
+        }
+
+        // Update active button
+        sectionBtns.forEach(b => {
+          b.classList.remove('bg-muted', 'text-foreground');
+        });
+        btn.classList.add('bg-muted', 'text-foreground');
+
+        // Reset module and state when switching modules
+        currentModule = sectionId;
+        currentState = 'populated';
+        stateBadges[0].click(); // Reset to populated state
+      });
+    });
+
+    // Initially show dashboard
+    sectionBtns[0].click();
+
+    // ============ Responsive Preview Toggle ============
+    const breakpointBtns = document.querySelectorAll('.breakpoint-btn');
+    breakpointBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        breakpointBtns.forEach(b => {
+          b.classList.remove('bg-primary', 'text-primary-foreground');
+          b.classList.add('bg-muted', 'text-muted-foreground');
+        });
+        btn.classList.remove('bg-muted', 'text-muted-foreground');
+        btn.classList.add('bg-primary', 'text-primary-foreground');
+      });
+    });
+
+    // ============ Sidebar Toggle for Mobile ============
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.querySelector('main');
+
+    // Create mobile sidebar toggle button
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'sm:hidden rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors';
+    toggleBtn.innerHTML = '<i data-lucide="Menu" class="w-4 h-4"></i>';
+    toggleBtn.ariaLabel = 'Open sidebar';
+    mainContent.parentElement.insertBefore(toggleBtn, mainContent);
+
+    toggleBtn.addEventListener('click', () => {
+      const transform = sidebar.style.transform;
+      if (transform === 'translateX(-100%)' || transform === '') {
+        sidebar.style.transform = 'translateX(0)';
+      } else {
+        sidebar.style.transform = 'translateX(-100%)';
+      }
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 768) {
+        if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+          sidebar.style.transform = 'translateX(-100%)';
+        }
+      }
+    });
+
+    // ============ Print/Export Button ============
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'hidden sm:inline-block rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors';
+    exportBtn.innerHTML = '<i data-lucide="MessageSquare" class="w-3 h-3 mr-1"></i> Export';
+    exportBtn.title = 'Export wireframe';
+    exportBtn.addEventListener('click', () => window.print());
+    document.querySelector('.border-b').parentElement.appendChild(exportBtn);
+
+    // ============ Keyboard Shortcuts ============
+    document.addEventListener('keydown', (e) => {
+      // Cmd/Ctrl + P - Print
+      if ((e.key === 'p' || e.key === 'P') && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        window.print();
+      }
+      // Escape - close sidebar
+      if (e.key === 'Escape') {
+        if (window.innerWidth < 768) {
+          sidebar.style.transform = 'translateX(-100%)';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
